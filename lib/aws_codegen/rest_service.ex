@@ -101,7 +101,7 @@ defmodule AWS.CodeGen.RestService do
       }
     },
     :rest_json => %{
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       elixir: %{
         decode: "json",
         encode: "json"

@@ -39,7 +39,7 @@ defmodule AWS.CodeGen.RestServiceTest do
                  action
                ],
                api_version: "2021-08-11",
-               content_type: "application/x-amz-json-1.1",
+               content_type: "application/json",
                credential_scope: nil,
                decode: "json",
                docstring:

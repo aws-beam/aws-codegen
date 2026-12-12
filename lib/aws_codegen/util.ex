@@ -10,7 +10,6 @@ defmodule AWS.CodeGen.Util do
       Enum.filter(Map.keys(traits), &String.starts_with?(&1, "aws.protocols#"))
 
     case protocol do
-      ## TODO: according to the docs this should result in application/json but our current code will make it application/x-amz-json-1.1
       "restJson1" -> "1.1"
       "awsJson1_0" -> "1.0"
       "awsJson1_1" -> "1.1"
