@@ -47,7 +47,18 @@ defmodule AWS.CodeGen.Docstring do
     |> String.replace("`datasetVersion`", "`datasetVersion'")
     |> String.replace("`?datasetVersion=1`", "`?datasetVersion=1'")
     |> String.replace("`nextToken`", "`nextToken'")
+    |> String.replace("`AssociateManagedApisResponse`", "`previousToken'")
+    |> fix_reference_links()
+    |> fix_broken_markdown_code()
+  end
 
+  # Links such as: {@link AssociateManagedApisResponse#failedItems} break EDoc
+  defp fix_reference_links(text) do
+    String.replace(text, ~r/@link ([A-Za-z]+)#([A-Za-z]+)/, "See `\\1 -> \\2'")
+  end
+
+  defp fix_broken_markdown_code(text) do
+    String.replace(text, ~r/`([A-Za-z.{}\/:\-_]+)`/, "`\\1'")
   end
 
   defp split_first_sentence_in_one_line(doc) do
